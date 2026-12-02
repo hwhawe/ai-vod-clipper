@@ -1,0 +1,17 @@
+services:
+  vod-clipper:
+    build: .
+    image: ai-vod-clipper:latest
+    container_name: ai-vod-clipper
+    ports:
+      - "8501:8501"
+    volumes:
+      # Finished clips survive container restarts / rebuilds. The `:z` label
+      # lets the container read/write them on SELinux hosts (Fedora/RHEL).
+      - ./output_clips:/app/output_clips:z
+      - ./temp_jobs:/app/temp_jobs:z
+    env_file:
+      # Optional: the app also works without an .env file.
+      - path: .env
+        required: false
+    restart: unless-stopped

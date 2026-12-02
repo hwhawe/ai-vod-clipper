@@ -1,0 +1,19 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+temp_jobs
+output_clips
+__pycache__
+*.py[cod]
+
+# Local tooling / docs not needed in the image
+.venv
+venv
+.idea
+.vscode
+.DS_Store
+*.md
